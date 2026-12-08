@@ -17,7 +17,7 @@
 
 <span style="background:gold; color:black; padding:4px 12px; border-radius:4px; font-weight:bold;">⭐ PRO</span>
 
-# dockerhub-nessus
+# nessus-docker-analisis-seguridad-infra
 
 Nessus scanner deployment with Docker.
 
