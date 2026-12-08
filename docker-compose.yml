@@ -1,0 +1,28 @@
+services:
+  nessus:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nessus_clean
+    image: nessus-clean:latest
+    # network_mode: host es vital para que Nessus escanee sin restricciones de NAT
+    network_mode: host
+    # Los puertos se ignoran en modo host, pero se dejan comentados como referencia
+    # ports:
+    #   - "8834:8834"
+    volumes:
+      # Usamos un volumen para persistencia de datos (opcional para Clean Engine)
+      - nessus_data:/opt/nessus/var/nessus
+    tmpfs:
+      # Usamos tmpfs para logs y temporales, aumentando la velocidad y reduciendo I/O
+      - /opt/nessus/var/nessus/logs
+    deploy:
+      resources:
+        limits:
+          memory: 4G # Nessus requiere al menos 4GB para un rendimiento decente
+    restart: unless-stopped
+
+volumes:
+  nessus_data:
+    driver: local
+

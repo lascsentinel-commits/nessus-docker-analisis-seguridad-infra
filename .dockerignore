@@ -1,0 +1,24 @@
+# ==========================================
+# Fase 2 - Seguridad y contexto .dockerignore
+# ==========================================
+
+# Excluir la carpeta de logs local, evita que logs antiguos inflen la imagen
+logs/
+
+# Excluir archivos de control de versiones
+.git/
+.gitignore
+
+# Excluir secretos y variables de entorno locales
+.env
+
+# Excluir archivos del sistema y basura
+.DS_Store
+Thumbs.db
+node_modules/
+dist/
+build/
+
+# Excluir el propio Dockerfile y docker-compose
+# README.md
+# REFLEXION.md

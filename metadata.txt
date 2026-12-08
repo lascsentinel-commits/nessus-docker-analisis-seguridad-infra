@@ -1,0 +1,7 @@
+Short Description:
+Tenable Nessus Clean Engine: Virgin installation optimized for high-performance network scanning.
+
+Categories:
+1. Security
+2. Networking
+3. Infrastructure
